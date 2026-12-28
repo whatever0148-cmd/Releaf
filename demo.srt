@@ -1,0 +1,127 @@
+1
+00:00:00,100 --> 00:00:02,788
+A copy shop has a hundred loose booklets.
+
+2
+00:00:02,908 --> 00:00:05,639
+The editor has just changed page five.
+
+3
+00:00:05,759 --> 00:00:08,940
+Does the shop need to print
+all three hundred sheets again?
+
+4
+00:00:09,060 --> 00:00:11,787
+Releaf shows both sides of each sheet.
+
+5
+00:00:11,907 --> 00:00:15,217
+Here’s the new page five,
+next to page eight.
+
+6
+00:00:15,337 --> 00:00:18,943
+Turn that sheet over.
+Six and seven go with it.
+
+7
+00:00:19,062 --> 00:00:23,648
+Keep the first two sheets.
+Replace just the third in each copy.
+
+8
+00:00:23,768 --> 00:00:26,829
+Now the editor wants four extra pages.
+
+9
+00:00:26,949 --> 00:00:30,114
+With approval, insert them after page six.
+
+10
+00:00:30,234 --> 00:00:34,158
+Look at the centre sheet.
+All four new pages fit on it.
+
+11
+00:00:34,278 --> 00:00:37,441
+The other three sheets
+still match, front and back.
+
+12
+00:00:37,561 --> 00:00:40,574
+That means a hundred
+fresh sheets for the whole job.
+
+13
+00:00:40,694 --> 00:00:43,358
+Now put those same pages at the end.
+
+14
+00:00:43,478 --> 00:00:47,669
+Even the cover changes.
+Page one now sits beside D.
+
+15
+00:00:47,789 --> 00:00:51,405
+None of the old sheets match.
+We need four hundred.
+
+16
+00:00:51,525 --> 00:00:55,260
+Go back to the middle insert.
+Is reuse cheaper?
+
+17
+00:00:55,380 --> 00:00:59,085
+Suppose each double-sided sheet
+costs five cents.
+
+18
+00:00:59,205 --> 00:01:01,926
+Printing four hundred
+costs twenty dollars.
+
+19
+00:01:02,046 --> 00:01:06,005
+Printing a hundred costs five,
+leaving fifteen for handling.
+
+20
+00:01:06,125 --> 00:01:09,569
+What if sorting the loose sheets
+costs sixteen dollars?
+
+21
+00:01:09,689 --> 00:01:14,678
+Reuse now costs twenty-one.
+A full reprint wins by one dollar.
+
+22
+00:01:14,798 --> 00:01:18,813
+The intended buyer is a copy shop
+that handles repeat orders.
+
+23
+00:01:18,933 --> 00:01:23,303
+These are example prices.
+We haven’t measured savings in a shop.
+
+24
+00:01:23,423 --> 00:01:27,846
+Releaf checks page IDs.
+It can’t inspect the artwork.
+
+25
+00:01:27,966 --> 00:01:31,881
+If printed numbers change,
+give those pages new IDs.
+
+26
+00:01:32,001 --> 00:01:34,969
+Use matching paper and loose sheets only.
+
+27
+00:01:35,089 --> 00:01:38,943
+Before the full run, fold one copy
+and check the reading order.
