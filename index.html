@@ -1,0 +1,198 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Releaf — Booklet reprint worksheet</title>
+<style>
+*{box-sizing:border-box}
+body{--ink:#142e28;--green:#00634a;--red:#af3218;--rule:#a4aea4;margin:auto;max-width:1260px;padding:clamp(18px,4vw,54px);background:#f6f5ec;color:var(--ink);font:16px/1.42 "Helvetica Neue",Helvetica,sans-serif;font-variant-numeric:tabular-nums}
+::selection{background:#c2eb84;color:var(--ink)}
+header,.brand,.line{display:flex;align-items:center;justify-content:space-between;gap:12px}
+header{border-bottom:4px solid;padding-bottom:20px;flex-wrap:wrap}
+.brand{font-size:clamp(42px,5vw,68px);font-weight:700;letter-spacing:-.04em;line-height:1}
+svg{width:1em;height:.9em}
+h1,h2,p{margin:0}
+h1,h2{font-size:clamp(23px,2.1vw,31px);line-height:1.1;letter-spacing:-.035em}
+header div:last-child{text-align:right}
+p,small{color:#485c53;font-size:15px}
+header p{margin-top:6px}
+main{display:grid;grid-template-columns:36% minmax(0,1fr);gap:5%;margin:34px 0}
+section{min-width:0}
+.examples{display:flex;flex-wrap:wrap;gap:6px;margin:16px 0 24px}
+button,input,textarea{font:inherit;color:inherit;border:1px solid #738278;background:#fffef9;border-radius:3px;caret-color:var(--red)}
+button{font-weight:600;font-size:14px;cursor:pointer;padding:9px 10px;min-height:44px}
+button:hover{background:#ddedcf}
+button[aria-pressed=true]{background:var(--ink);color:white}
+:focus-visible{outline:3px solid #1459be;outline-offset:3px}
+label{display:block;font-weight:600;font-size:15px}
+textarea,input{display:block;width:100%;padding:11px;margin:6px 0 14px;font-size:17px;font-weight:400}
+textarea{font-family:Menlo,monospace;resize:vertical;line-height:1.5;min-height:76px}
+.rates{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:17px}
+.rates label{display:flex;flex-direction:column;justify-content:space-between}
+h2.cost{border-top:1px solid var(--rule);margin-top:28px;padding-top:23px}
+.line{flex-wrap:wrap}
+#count{font-size:clamp(24px,2.5vw,34px);letter-spacing:-.035em;color:var(--green)}
+#summary{margin:5px 0 18px}
+.grid{display:grid;grid-template-columns:12% 28% 28% 1fr;gap:3%;align-items:center}
+.head{font-size:14px;font-weight:600;border-block:1px solid;padding:9px 0}
+.row{border-bottom:1px solid var(--rule);padding:15px 0}
+.num{font-size:22px;font-weight:600}
+.face{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));background:#fffef9;border:1px solid #77847c;min-height:76px}
+.face span{display:grid;place-items:center;overflow-wrap:anywhere;text-align:center;padding:6px 2px;font-size:clamp(17px,2vw,26px);font-weight:600}
+.face span+span{border-left:1px dashed #78897c}
+.face .blank{font-size:12px;font-style:italic;font-weight:400}
+.action{color:var(--green);font-size:19px}
+.action small{display:block;font-size:14px}
+.fresh .action{color:var(--red)}
+.fresh .face{background:#ffe3d5;border-color:var(--red)}
+#quote{margin-top:26px}
+#quote .line{padding:7px 0;border-bottom:1px solid var(--rule)}
+#quote strong{display:block;background:var(--ink);color:#dbff96;font-size:clamp(20px,2vw,26px);padding:14px 16px;letter-spacing:-.025em;overflow-wrap:anywhere}
+#quote strong.full{color:#fff0dc;background:var(--red)}
+#error{color:var(--red);font-weight:bold}
+footer{border-top:2px solid;padding-top:15px;display:flex;gap:24px;justify-content:space-between}
+footer p{max-width:70ch}
+@media(max-width:850px){
+main{display:block;margin:24px 0}section+section{margin-top:30px}header div:last-child{text-align:left}footer{display:block}footer p{margin-bottom:8px}
+}
+@media(max-width:540px){
+.grid{grid-template-columns:13% 29% 29% 1fr;gap:2%}.head,.action small{font-size:12px}.face{min-height:58px}.num,.action{font-size:16px}.face .blank{font-size:10px}.examples button{flex:1;padding:6px}.row{padding:10px 0}
+}
+</style>
+<header>
+<div class="brand"><svg viewBox="0 0 66 56" aria-hidden="true"><path fill="#00634a" d="M1 1h24l7 11v43L1 38zM65 1H41l-7 11v43l31-17z"/><path fill="#c2eb84" d="M1 1l31 11v25L1 23z"/><path fill="#ed552e" d="M65 1L34 12v25l31-14z"/></svg>Releaf</div>
+<div><h1>Booklet reprint worksheet</h1><p>Left binding · Nested duplex · 100 copies</p></div>
+</header>
+<main>
+<section>
+<h2>Page order</h2>
+<div class="examples" role="group" aria-label="Load an example">
+<button>Revise page 5</button><button>Insert ABCD in middle</button><button>Append ABCD</button>
+</div>
+<label>Original page IDs<textarea id="old" rows="2" spellcheck="false" aria-describedby="guide"></textarea></label>
+<label>Revised page IDs<textarea id="revised" rows="2" spellcheck="false" aria-describedby="guide"></textarea></label>
+<p id="guide">Separate IDs with spaces or commas. Use the same ID only for identical artwork, including printed page numbers. IDs are case-sensitive. We add trailing blanks to complete each sheet.</p>
+<h2 class="cost">Job costs</h2>
+<div class="rates">
+<label>Duplex sheet (¢)<input id="rate" inputmode="numeric" value="12"></label>
+<label>Extra handling (USD)<input id="handling" inputmode="decimal" value="8.00"></label>
+</div>
+<p>Enter whole cents per fresh sheet. Handling covers the entire reuse job and applies only to that option.</p>
+</section>
+<section>
+<div id="error" role="alert"></div>
+<div id="result">
+<div class="line"><h2>Sheet plan</h2><strong id="count"></strong></div>
+<p id="summary"></p>
+<div class="grid head"><span>Sheet</span><span>Front</span><span>Back</span><span>Action</span></div>
+<div id="rows"></div>
+<div id="quote" aria-live="polite"></div>
+</div>
+</section>
+</main>
+<footer><p>Use loose sheets on identical stock with the same size, orientation and fold. Read each face upright, left to right. Nest sheets from outermost to innermost.</p><p>Offline planning only. Releaf compares IDs and does not inspect PDFs.</p></footer>
+<script id="logic">
+function manifest(text) {
+  const ids = text.trim().split(/[\s,]+/).filter(Boolean)
+  if (!ids.length) throw Error('Enter at least one page ID in each list.')
+  if (/(^|,)\s*(,|$)/.test(text)) throw Error('Fill the missing page ID or remove the extra comma.')
+  return ids
+}
+function impose(ids) {
+  const pages = ids.slice()
+  while (pages.length % 4) pages.push(null)
+  const sheets = []
+  for (let i=0, j=pages.length-1; i<j; i+=2,j-=2)
+    sheets.push([pages[j], pages[i], pages[i+1], pages[j-1]])
+  return sheets
+}
+function plan(old, revised) {
+  const stock = new Map()
+  impose(old).forEach((face,i) => {
+    const key = JSON.stringify(face)
+    if (!stock.has(key)) stock.set(key, [])
+    stock.get(key).push(i+1)
+  })
+  for (const copies of stock.values()) copies.reverse()
+  return impose(revised).map(ids => ({ids, source:stock.get(JSON.stringify(ids))?.pop() ?? null}))
+}
+function quote(rows, rate, handling) {
+  if (!/^\d+$/.test(rate)) throw Error('Enter a nonnegative whole number of cents per sheet.')
+  const fresh = rows.filter(row => row.source === null).length * 100
+  const full = rows.length * 100 * Number(rate)
+  if (!Number.isSafeInteger(full) || full >= 1e14) throw Error('Check the sheet price. The total is too large.')
+  if (fresh === rows.length * 100) return {fresh,full}
+  if (!/^(?:\d+(?:\.\d{1,2})?|\.\d{1,2})$/.test(handling)) throw Error('Enter handling in USD, such as 8.50.')
+  const reuse = fresh * Number(rate) + Math.round(Number(handling)*100)
+  if (!Number.isSafeInteger(reuse) || reuse >= 1e14) throw Error('Amounts are too large. Check both costs.')
+  return {fresh,full,reuse,difference:full-reuse}
+}
+</script>
+<script>
+const el = id => document.getElementById(id)
+const buttons = [...document.querySelectorAll('button')]
+const base = Array.from({length:12},(_,i)=>String(i+1))
+const examples = [[...base.slice(0,4),'5b',...base.slice(5)], [...base.slice(0,6),...'ABCD',...base.slice(6)], [...base,...'ABCD']]
+const money = cents => (cents/100).toLocaleString('en-US',{style:'currency',currency:'USD'})
+function node(tag, cls, text) {
+  const n = document.createElement(tag)
+  n.className = cls
+  if (text != null) n.textContent = text
+  return n
+}
+function draw({ids,source},i) {
+  const row = node('div','grid row'+(source?'':' fresh'))
+  row.append(node('span','num',String(i+1).padStart(2,'0')))
+  for (const offset of [0,2]) {
+    const face = node('div','face')
+    for (const id of ids.slice(offset,offset+2)) face.append(node('span',id===null?'blank':'',id??'Blank'))
+    row.append(face)
+  }
+  const action = node('div','action')
+  action.append(node('b','',source?'Keep':'Print'), node('small','',source?'Old sheet '+source:'New sheet'))
+  row.append(action)
+  return row
+}
+function update() {
+  el('error').textContent = ''
+  try {
+    const rows = plan(manifest(el('old').value),manifest(el('revised').value))
+    const {fresh,full,reuse,difference} = quote(rows,el('rate').value.trim(),el('handling').value.trim())
+    el('count').textContent = fresh.toLocaleString('en-US')+' fresh sheets'
+    el('summary').textContent = reuse === undefined ? 'For 100 copies · Print all sheets.' : 'For 100 copies with reuse · Per copy, keep '+(rows.length-fresh/100)+' and print '+fresh/100+'.'
+    el('rows').replaceChildren(...rows.map(draw))
+    const line = (label,value) => {
+      const n = node('div','line',label)
+      n.append(node('b','',money(value)))
+      return n
+    }
+    el('result').hidden = false
+    if (reuse === undefined) {
+      el('quote').replaceChildren(line('Full reprint',full),
+        node('strong','','No matching sheets. Print the full job.'))
+      return
+    }
+    const verdict = difference===0?'Same cost':difference>0?'Reuse saves':'Full reprint saves'
+    el('quote').replaceChildren(line('Reuse with handling',reuse),line('Full reprint',full),
+      node('strong',difference<0?'full':'',verdict+' · '+money(Math.abs(difference))+(difference===0?' difference':'')))
+  } catch (error) {
+    el('result').hidden = true
+    el('error').textContent = error.message
+  }
+}
+function select(index) {
+  buttons.forEach((button,i)=>button.setAttribute('aria-pressed',String(i===index)))
+}
+buttons.forEach((button,i)=>button.onclick=()=>{
+  el('old').value = base.join(' ')
+  el('revised').value = examples[i].join(' ')
+  select(i)
+  update()
+})
+document.addEventListener('input',event=>{
+  if (event.target.tagName==='TEXTAREA') select(-1)
+  update()
+})
+buttons[0].click()
+</script>
+</html>
